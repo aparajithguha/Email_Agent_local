@@ -2,6 +2,51 @@
 
 An intelligent AI-powered email agent that automatically triages, categorizes, and manages your Yahoo Mail inbox using natural language commands.
 
+## Architecture Diagram
+
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/cf1935a4-ff2c-432b-9704-fa6194e00abe" />
+
+
+
+## Architecture Flow
+
+```mermaid
+flowchart TD
+
+    A[Yahoo Mail Inbox] --> B[Reader Node]
+    B --> C[Triage Node]
+
+    C --> D[Urgent Action]
+    C --> E[Meetings]
+    C --> F[Follow Ups]
+    C --> G[Finance / Ops]
+    C --> H[General]
+    C --> I[Low Priority]
+
+    D --> J[Action Handler]
+    E --> J
+    F --> J
+    G --> J
+    H --> J
+    I --> J
+
+    J --> K[Read Email]
+    J --> L[Summarize Emails]
+    J --> M[Generate Reply]
+    J --> N[Delete Emails]
+    J --> O[Move to Folder]
+    J --> P[Unsubscribe]
+
+    M --> Q[Reply Writer Node]
+
+    C --> R[Ollama LLM]
+    Q --> R
+
+    R --> S[AI Analysis & Response Generation]
+```
+
+
+
 ## Features
 
 - **Smart Email Triage**: Automatically categorizes emails into 6 priority groups:
@@ -78,7 +123,6 @@ Run the agent with:
 ```bash
 python app.py
 ```
-
 Then interact using natural language commands:
 
 - **Refresh inbox**: "refresh the inbox"
@@ -94,8 +138,33 @@ Then interact using natural language commands:
 
 ### Example Workflow
 
+
+<img width="661" height="168" alt="Screenshot 2026-06-06 at 3 13 44 PM" src="https://github.com/user-attachments/assets/331f569a-5d81-4acb-8dcc-f3a8eeccc9f2" />
+
+<img width="508" height="290" alt="Screenshot 2026-06-06 at 3 14 17 PM" src="https://github.com/user-attachments/assets/39d9ae2a-847f-4450-936e-335c2a03a1c1" />
+
+<img width="681" height="281" alt="Screenshot 2026-06-06 at 3 15 21 PM" src="https://github.com/user-attachments/assets/a949285b-32d7-4f70-906e-9588de443dc7" />
+
+<img width="679" height="314" alt="Screenshot 2026-06-06 at 3 15 39 PM" src="https://github.com/user-attachments/assets/b5db8a97-35bc-4365-8e08-b0f6dbf333fc" />
+
+<img width="417" height="93" alt="Screenshot 2026-06-06 at 3 30 24 PM" src="https://github.com/user-attachments/assets/f476b702-98f2-4f33-ac02-1a27d30cb68d" />
+
+**deleted items in yahoo**
+
+**before**
+
+<img width="999" height="233" alt="Screenshot 2026-06-06 at 3 14 49 PM" src="https://github.com/user-attachments/assets/734411a9-c733-4e02-9053-a0ef78020314" />
+
+**after**
+
+<img width="1013" height="318" alt="Screenshot 2026-06-06 at 3 29 28 PM" src="https://github.com/user-attachments/assets/9b8ee8b5-cb28-4745-954f-49abd2f341d1" />
+
+
 ```
 $ python app.py
+
+
+
 
 RECENT EMAILS
 ============================================================
@@ -235,12 +304,6 @@ Contributions welcome! Please:
 
 MIT License - see LICENSE file for details
 
-## Support
-
-For issues and questions:
-- Open an issue on GitHub
-- Check existing issues first
-- Include environment details and command examples
 
 ## Roadmap
 
@@ -251,6 +314,9 @@ For issues and questions:
 - [ ] Web UI dashboard
 - [ ] Scheduled email processing
 - [ ] Webhook integrations
+
+
+
 
 ---
 
